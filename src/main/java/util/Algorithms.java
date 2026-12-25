@@ -8,12 +8,7 @@ import java.util.stream.IntStream;
 public class Algorithms {
 
 
-    /**
-     * Sorts an array using the bubble sort algorithm.
-     *
-     * @param arr the array to sort.
-     * @return the number of operations during the sorting.
-     */
+    /** @return the number of operations during the sorting. */
     public static long bubbleSort(int[] arr) {
         long cpt = 0;
         for (int i = 0; i < arr.length - 1; i++) {
@@ -59,13 +54,7 @@ public class Algorithms {
     }
 
 
-    /**
-     * Sorts an array using the merge sort algorithm.
-     *
-     * @param arr  the array to sort.
-     * @param size the size of the array to sort
-     * @return the number of operations during the sorting.
-     */
+    /** @return the number of operations during the sorting. */
     public static long mergeSort(int[] arr, int size) {
         long cpt = 0;
         if (size < 2) {

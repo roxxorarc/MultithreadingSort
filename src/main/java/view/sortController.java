@@ -2,10 +2,8 @@ package view;
 
 import Controller.Controller;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
-import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -13,19 +11,12 @@ import javafx.scene.input.MouseEvent;
 import model.MyRunnable;
 import util.Enums;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class sortController {
 
-    @FXML
-    public NumberAxis xAxis;
-    @FXML
-    public NumberAxis yAxis;
-    @FXML
-    private MenuItem quitItem;
     @FXML
     private TableView<MyRunnable> table;
     @FXML
@@ -56,7 +47,7 @@ public class sortController {
     public void initialize() {
         sortChoice.getItems().addAll(Enums.Sorts.values());
 
-        Arrays.stream(Enums.Configuration.values()).toList().forEach(e -> configurationChoice.getItems().add(e.getNumber()));
+        configurationChoice.getItems().addAll(100L, 1000L, 10000L, 100000L, 1000000L, 10000000L);
 
         threadSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 10, 1));
 
@@ -87,7 +78,7 @@ public class sortController {
 
     }
 
-    public void quit(ActionEvent e) {
+    public void quit() {
         Platform.exit();
     }
 
@@ -128,13 +119,7 @@ public class sortController {
     }
 
     public void setData(MyRunnable runnable) {
-        switch (runnable.getUsedSort()) {
-            case Bubble -> series.get(0).getData().add(new XYChart.Data<>(runnable.getSize(), runnable.getOperations()));
-            case Merge -> series.get(1).getData().add(new XYChart.Data<>(runnable.getSize(), runnable.getOperations()));
-            case Insert -> series.get(2).getData().add(new XYChart.Data<>(runnable.getSize(), runnable.getOperations()));
-
-        }
-
+        series.get(runnable.getUsedSort().ordinal()).getData().add(new XYChart.Data<>(runnable.getSize(), runnable.getOperations()));
     }
 
     public void resetProgress() {
@@ -143,10 +128,6 @@ public class sortController {
 
     public void update(MyRunnable myRunnable) {
         Platform.runLater(() -> {
-            System.out.println(myRunnable.getUsedSort() + " "
-                    + myRunnable.getSize() + " "
-                    + myRunnable.getOperations() + " "
-                    + myRunnable.getDuration());
             table.getItems().add(myRunnable);
             setData(myRunnable);
             progressBar.setProgress(progressBar.getProgress() + 0.11);
